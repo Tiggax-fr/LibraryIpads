@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Solicitar Orçamento — iPad Library</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="logo" href="index.html">iPad Library</a>
+      <nav class="nav-links">
+        <a href="index.html#como-funciona">Como funciona</a>
+        <a href="index.html#planos">Planos</a>
+        <a href="index.html#faq">FAQ</a>
+      </nav>
+      <a class="btn primary" href="index.html">Voltar</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="section container">
+      <h1>Solicitar orçamento</h1>
+      <p class="lead">Preencha o formulário abaixo e retornaremos em até 1 dia útil com uma proposta personalizada.</p>
+
+      <form id="request-form" class="card" action="#">
+        <div class="form-grid">
+          <label class="form-field">
+            <span class="form-label">Empresa</span>
+            <input name="company" type="text" placeholder="Nome da empresa" required>
+          </label>
+
+          <label class="form-field">
+            <span class="form-label">Nome completo</span>
+            <input name="name" type="text" placeholder="Seu nome" required>
+          </label>
+
+          <label class="form-field">
+            <span class="form-label">E-mail</span>
+            <input name="email" type="email" placeholder="seu@empresa.com" required>
+          </label>
+
+          <label class="form-field">
+            <span class="form-label">Telefone</span>
+            <input name="phone" type="tel" placeholder="(xx) 9xxxx-xxxx">
+          </label>
+
+          <label class="form-field">
+            <span class="form-label">Quantidade de iPads</span>
+            <input name="quantity" type="number" min="1" value="1">
+          </label>
+
+          <label class="form-field">
+            <span class="form-label">Plano</span>
+            <select name="plan">
+              <option value="essencial">Essencial</option>
+              <option value="profissional">Profissional</option>
+              <option value="evento">Evento</option>
+            </select>
+          </label>
+
+          <label class="form-field form-full">
+            <span class="form-label">Mensagem</span>
+            <textarea name="message" rows="4" placeholder="Detalhes do projeto / data do evento / observações"></textarea>
+          </label>
+
+          <div class="form-actions form-full">
+            <button class="btn primary large" type="submit">Enviar solicitação</button>
+            <a class="btn ghost" href="index.html">Cancelar</a>
+          </div>
+        </div>
+      </form>
+
+      <div id="success" class="card" style="display:none;margin-top:16px;">
+        <h3>Obrigado!</h3>
+        <p>Recebemos sua solicitação. Retornaremos em até 1 dia útil.</p>
+        <a class="btn primary" href="index.html">Voltar à página</a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    document.getElementById('request-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      // Aqui você pode adicionar integração com API (fetch) ou Formspree
+      this.style.display = 'none';
+      document.getElementById('success').style.display = 'block';
+    });
+  </script>
+</body>
+</html>
